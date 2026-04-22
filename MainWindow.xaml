@@ -1,0 +1,36 @@
+﻿<Window x:Class="WiFiQRCodeGen.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WiFiQRCodeGen"
+        mc:Ignorable="d"
+        Title="WiFi QR Code Generator" Height="450" Width="400">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Label Grid.Row="0" Grid.Column="0" Content="SSID:" Margin="5"/>
+        <TextBox x:Name="ssidTextBox" Grid.Row="0" Grid.Column="1" Margin="5"/>
+        <Label Grid.Row="1" Grid.Column="0" Content="Password:" Margin="5"/>
+        <TextBox x:Name="passwordTextBox" Grid.Row="1" Grid.Column="1" Margin="5"/>
+        <Label Grid.Row="2" Grid.Column="0" Content="Security:" Margin="5"/>
+        <ComboBox x:Name="securityComboBox" Grid.Row="2" Grid.Column="1" Margin="5">
+            <ComboBoxItem>WPA</ComboBoxItem>
+            <ComboBoxItem>WEP</ComboBoxItem>
+            <ComboBoxItem>nopass</ComboBoxItem>
+        </ComboBox>
+        <Button x:Name="generateButton" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Content="Generate QR Code" Margin="5" Click="GenerateButton_Click"/>
+        <Button x:Name="copyButton" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Content="Copy QR Code to Clipboard" Margin="5" Click="CopyButton_Click" IsEnabled="False"/>
+        <Image x:Name="qrImage" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Margin="5" Stretch="Uniform"/>
+    </Grid>
+</Window>
